@@ -1,0 +1,25 @@
+  <h1 class="vert">{{prenom()}}</h1>
+  <h1>{{nom()}}</h1>
+  <h1>{{age()}}</h1>
+
+
+  <button (click)="print()" >change</button>
+
+
+  <input type="text"  [(ngModel)] ="nom" >
+
+
+  <br>
+
+  @for(a of tabBooks(); track a.id){
+    <p>{{a.titre}}</p>
+    <p>{{a.prix}}</p>
+  } @empty {
+    <p>Liste Vide</p>
+  }
+
+  @if (verif()){
+    <p>TRUE</p>
+  } @else {
+    <p>FALSE</p>
+  }
