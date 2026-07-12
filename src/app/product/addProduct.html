@@ -1,0 +1,24 @@
+
+
+<div class="container mt-5">
+  <form [formGroup]="productForm"  (ngSubmit)="save()" >
+    <label>Name</label>
+    <input type="text" formControlName="name"  id="" class="form-control">
+    @if (productForm.get('name')?.invalid && productForm.get('name')?.touched) {
+      <span class="erreur">Email invalide</span>
+    }
+
+    <br>
+
+    <label>Prix</label>
+    <input type="number" formControlName="prixe"  id="" class="form-control">
+    @if (productForm.get('prixe')?.invalid && productForm.get('prixe')?.touched) {
+      <span class="erreur">Prix invalide</span>
+    }
+    <br>
+    <label>Description</label>
+    <input type="text" formControlName="description"  id="" class="form-control"><br>
+
+    <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid">Save</button>
+  </form>
+</div>
