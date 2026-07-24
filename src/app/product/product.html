@@ -1,0 +1,30 @@
+
+<div class="container mt-5">
+  <a class="btn btn-success" routerLink="/addProduct" >Add</a>
+  <table class="table table-striped">
+    <tr>
+      <td>Id</td>
+      <td>Name</td>
+      <td>Description</td>
+      <td>Prix</td>
+      <td>Options</td>
+    </tr>
+    @for(a of products(); track a.id){
+      <tr>
+        <td>{{a.id}}</td>
+        <td>{{a.name}}</td>
+        <td>{{a.description}}</td>
+        <td>{{a.prixe}}</td>
+        <td>
+          <button class="btn btn-primary">Edit</button>
+          <button (click)="delete(a.id)" class="btn btn-danger">Delete</button>
+        </td>
+      </tr>
+    } @empty {
+      <p>Liste Vide</p>
+    }
+
+  </table>
+</div>
+
+
