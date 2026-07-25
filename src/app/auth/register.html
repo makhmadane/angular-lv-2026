@@ -1,0 +1,37 @@
+
+<div class="container mt-5" style="max-width: 400px;">
+  <h2>Créer un compte</h2>
+  <form [formGroup]="registerForm" (ngSubmit)="submit()">
+    <label>Nom</label>
+    <input type="text" formControlName="name" class="form-control">
+    @if (fieldError('name'); as msg) {
+      <span class="erreur">{{ msg }}</span>
+    }
+    <br>
+
+    <label>Email</label>
+    <input type="email" formControlName="email" class="form-control">
+    @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+      <span class="erreur">Email invalide</span>
+    }
+    @if (fieldError('email'); as msg) {
+      <span class="erreur">{{ msg }}</span>
+    }
+    <br>
+
+    <label>Mot de passe</label>
+    <input type="password" formControlName="password" class="form-control">
+    @if (fieldError('password'); as msg) {
+      <span class="erreur">{{ msg }}</span>
+    }
+    <br>
+
+    <label>Confirmation du mot de passe</label>
+    <input type="password" formControlName="password_confirmation" class="form-control">
+    <br>
+
+    <button type="submit" class="btn btn-primary" [disabled]="registerForm.invalid">S'inscrire</button>
+  </form>
+
+  <p class="mt-3">Déjà un compte ? <a routerLink="/login">Se connecter</a></p>
+</div>

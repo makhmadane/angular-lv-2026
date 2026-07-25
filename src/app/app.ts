@@ -1,15 +1,19 @@
-import { Component, signal } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
-import { Assurance } from './assurance/assurance';
-import { Type } from './type/type';
-import { Product } from './product/product';
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { AuthService } from './services/auth-service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Assurance, Type, Product, RouterLink],
+  imports: [RouterOutlet, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
   protected readonly title = signal('front-gestion-assur');
+  protected authService = inject(AuthService);
+  private router = inject(Router);
+
+  logout() {
+    this.authService.logout().subscribe(() => this.router.navigate(['/login']));
+  }
 }

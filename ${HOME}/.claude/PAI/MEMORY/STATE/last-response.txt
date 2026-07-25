@@ -1,0 +1,20 @@
+Build propre, plus aucun warning.
+
+**Résumé — étape 5 (authentification), côté Angular :**
+- `AuthUser`/`LoginRequest`/`RegisterRequest`/`AuthResponse` (`models/auth-model.ts`).
+- `AuthService` : `login()`, `register()`, `logout()`, token + user stockés en `localStorage`, signal `currentUser`, `isAuthenticated` (computed).
+- `authInterceptor` : ajoute `Authorization: Bearer <token>` sur chaque requête sortante si un token existe.
+- `authGuard` : protège les routes (`product`, `addProduct`, `editProduct/:id`, `type`) et redirige vers `/login` si non connecté.
+- Pages `/login` et `/register` avec formulaires réactifs, gestion des erreurs (401/422 côté login, 422 champ par champ côté register).
+- Nav : affiche "Login" si déconnecté, ou nom de l'utilisateur + "Logout" sinon.
+- Nettoyage au passage : `app.ts` n'importait plus vraiment `Assurance`/`Type`/`Product` (warning de build), supprimé — le routing s'en charge via `router-outlet`.
+
+**Contrat attendu côté Laravel (Sanctum, approche token API)** :
+- `POST /api/login` → `{ email, password }` → `{ user: {...}, token: "..." }`
+- `POST /api/register` → `{ name, email, password, password_confirmation }` → même forme de réponse
+- `POST /api/logout` → invalide le token courant (protégé par `auth:sanctum`)
+- Toutes les routes `products`/`types` doivent être derrière le middleware `auth:sanctum` puisque l'Angular enverra désormais systématiquement le `Bearer token`.
+
+⚠️ Point pédagogique à noter pour toi : j'ai choisi l'authentification **par token Sanctum** (simple, cohérent avec "stockage du token" dans ton plan) plutôt que l'auth SPA cookie/CSRF de Sanctum. Si tu préfères la variante cookie (plus "propre" question sécurité XSS mais plus complexe à mettre en place côté CORS/`withCredentials`), dis-le-moi et j'ajuste l'interceptor + le service en conséquence.
+
+Prochaine étape : **6. Finitions** (spinner, toast, confirmation — déjà fait pour delete —, pagination, recherche). On enchaîne ?

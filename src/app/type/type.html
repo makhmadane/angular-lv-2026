@@ -1,1 +1,30 @@
-<p>type works!</p>
+
+<div class="container mt-5">
+  <form [formGroup]="typeForm" (ngSubmit)="save()" class="row g-2 mb-4">
+    <div class="col-auto">
+      <input type="text" formControlName="name" placeholder="Nom du type" class="form-control">
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary" [disabled]="typeForm.invalid">Add</button>
+    </div>
+  </form>
+
+  <table class="table table-striped">
+    <tr>
+      <td>Id</td>
+      <td>Name</td>
+      <td>Options</td>
+    </tr>
+    @for(t of types(); track t.id){
+      <tr>
+        <td>{{t.id}}</td>
+        <td>{{t.name}}</td>
+        <td>
+          <button (click)="delete(t.id!)" class="btn btn-danger">Delete</button>
+        </td>
+      </tr>
+    } @empty {
+      <p>Liste Vide</p>
+    }
+  </table>
+</div>

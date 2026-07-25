@@ -5,7 +5,10 @@
     <label>Name</label>
     <input type="text" formControlName="name"  id="" class="form-control">
     @if (productForm.get('name')?.invalid && productForm.get('name')?.touched) {
-      <span class="erreur">Email invalide</span>
+      <span class="erreur">Nom requis</span>
+    }
+    @if (fieldError('name'); as msg) {
+      <span class="erreur">{{ msg }}</span>
     }
 
     <br>
@@ -15,10 +18,32 @@
     @if (productForm.get('prixe')?.invalid && productForm.get('prixe')?.touched) {
       <span class="erreur">Prix invalide</span>
     }
+    @if (fieldError('prixe'); as msg) {
+      <span class="erreur">{{ msg }}</span>
+    }
     <br>
     <label>Description</label>
-    <input type="text" formControlName="description"  id="" class="form-control"><br>
+    <input type="text" formControlName="description"  id="" class="form-control">
+    @if (fieldError('description'); as msg) {
+      <span class="erreur">{{ msg }}</span>
+    }
+    <br>
 
-    <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid">Save</button>
+    <label>Type</label>
+    <select formControlName="type_id" class="form-control">
+      <option value="" disabled>Choisir un type</option>
+      @for(t of types(); track t.id){
+        <option [value]="t.id">{{t.name}}</option>
+      }
+    </select>
+    @if (productForm.get('type_id')?.invalid && productForm.get('type_id')?.touched) {
+      <span class="erreur">Type requis</span>
+    }
+    @if (fieldError('type_id'); as msg) {
+      <span class="erreur">{{ msg }}</span>
+    }
+    <br>
+
+    <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid">{{ productId() ? 'Update' : 'Save' }}</button>
   </form>
 </div>

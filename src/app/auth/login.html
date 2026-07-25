@@ -1,0 +1,27 @@
+
+<div class="container mt-5" style="max-width: 400px;">
+  <h2>Connexion</h2>
+  <form [formGroup]="loginForm" (ngSubmit)="submit()">
+    <label>Email</label>
+    <input type="email" formControlName="email" class="form-control">
+    @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+      <span class="erreur">Email invalide</span>
+    }
+    <br>
+
+    <label>Mot de passe</label>
+    <input type="password" formControlName="password" class="form-control">
+    @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+      <span class="erreur">Mot de passe requis</span>
+    }
+    <br>
+
+    @if (errorMessage(); as msg) {
+      <p class="erreur">{{ msg }}</p>
+    }
+
+    <button type="submit" class="btn btn-primary" [disabled]="loginForm.invalid">Se connecter</button>
+  </form>
+
+  <p class="mt-3">Pas de compte ? <a routerLink="/register">Créer un compte</a></p>
+</div>

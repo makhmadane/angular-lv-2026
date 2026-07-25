@@ -26,10 +26,13 @@ export class Product {
   }
 
   public getAll() {
-    this.productService.getAll().subscribe((value) => this.products.set(value));
+    this.productService.getAll().subscribe((value) => this.products.set(value.data));
   }
 
   public delete(id: number) {
+    if (!confirm('Supprimer ce produit ?')) {
+      return;
+    }
     this.productService.delete(id).subscribe((value) => this.getAll());
   }
 }
