@@ -1,1 +1,26 @@
-<p>type works!</p>
+
+<div class="container mt-5">
+  <a class="btn btn-success" routerLink="/addType" >Add</a>
+  <table class="table table-striped">
+    <tr>
+      <td>Id</td>
+      <td>Libelle</td>
+      <td>Options</td>
+    </tr>
+    @for(a of types(); track a.id){
+      <tr>
+        <td>{{a.id}}</td>
+        <td>{{a.libelle}}</td>
+        <td>
+          <button class="btn btn-primary">Edit</button>
+          <button (click)="delete(a.id)" class="btn btn-danger">Delete</button>
+        </td>
+      </tr>
+    } @empty {
+      <p>Liste Vide</p>
+    }
+
+  </table>
+</div>
+
+

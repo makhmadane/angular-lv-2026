@@ -29,7 +29,7 @@ export class Product {
     this.productService.getAll().subscribe((value) => this.products.set(value));
   }
 
-  public delete(id: number) {
+  public delete(id:any) {
     this.productService.delete(id).subscribe((value) => this.getAll());
   }
 }

@@ -1,0 +1,15 @@
+
+
+<div class="container mt-5">
+  <form [formGroup]="typeForm"  (ngSubmit)="save()" >
+    <label>Libelle</label>
+    <input type="text" formControlName="libelle"  id="" class="form-control">
+    @if (typeForm.get('libelle')?.invalid && typeForm.get('libelle')?.touched) {
+      <span class="text-danger">Libelle est obligatoire</span>
+    }
+
+    <br>
+
+    <button type="submit" class="btn btn-primary" [disabled]="typeForm.invalid">Save</button>
+  </form>
+</div>

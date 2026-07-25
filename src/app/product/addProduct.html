@@ -19,6 +19,15 @@
     <label>Description</label>
     <input type="text" formControlName="description"  id="" class="form-control"><br>
 
+    <label>Type</label>
+    <select formControlName="type_id" class="form-control" >
+      @for (t of types(); track t.id){
+        <option value="{{t.id}}">{{t.libelle}}</option>
+      }
+
+    </select>
+
+
     <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid">Save</button>
   </form>
 </div>

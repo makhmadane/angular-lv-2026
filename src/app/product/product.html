@@ -7,6 +7,7 @@
       <td>Name</td>
       <td>Description</td>
       <td>Prix</td>
+      <td>Type</td>
       <td>Options</td>
     </tr>
     @for(a of products(); track a.id){
@@ -15,6 +16,7 @@
         <td>{{a.name}}</td>
         <td>{{a.description}}</td>
         <td>{{a.prixe}}</td>
+        <td>{{a.type.libelle}}</td>
         <td>
           <button class="btn btn-primary">Edit</button>
           <button (click)="delete(a.id)" class="btn btn-danger">Delete</button>

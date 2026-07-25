@@ -3,6 +3,7 @@ import { Product } from './product/product';
 import { Assurance } from './assurance/assurance';
 import { AddProduct } from './product/addProduct';
 import { Type } from './type/type';
+import { AddType } from './type/addType';
 
 export const routes: Routes = [
   {path:'', redirectTo: 'product', pathMatch: 'full'},
@@ -12,5 +13,6 @@ export const routes: Routes = [
 
 
   { path: 'type', component : Type },
+  { path: 'addType', component : AddType },
 
 ];
